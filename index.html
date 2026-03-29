@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Casa de los Asados | Menú y Pedidos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#f97316',
+                            red: '#ef4444',
+                            dark: '#1c1917',
+                            darker: '#0c0a09',
+                            gray: '#292524'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Bebas Neue', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1c1917; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f97316; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ea580c; 
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        /* Gradient Text */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #ef4444, #f97316, #eab308);
+        }
+    </style>
+</head>
+<body class="bg-brand-darker text-stone-300 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-40 top-0 bg-brand-darker/90 backdrop-blur-md border-b border-brand-gray transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <i class="ph-fill ph-fire text-brand-orange text-4xl"></i>
+                    <div class="flex flex-col">
+                        <span class="font-display text-2xl tracking-wider text-white leading-none">LA CASA DE LOS</span>
+                        <span class="font-display text-3xl text-gradient leading-none tracking-widest">ASADOS</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#menu" class="hidden md:block hover:text-brand-orange transition-colors font-medium">Ver Menú</a>
+                    <a href="#contacto" class="hidden md:block hover:text-brand-orange transition-colors font-medium">Contacto</a>
+                    <button onclick="toggleCart()" class="relative bg-brand-gray hover:bg-stone-700 p-3 rounded-full transition-colors flex items-center justify-center text-white">
+                        <i class="ph ph-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-brand-red text-white text-xs font-bold px-2 py-0.5 rounded-full border-2 border-brand-darker">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-20 pb-16 md:pt-32 md:pb-24 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=1920" alt="Asado" class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-darker via-transparent to-brand-darker"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-gray/50 border border-brand-orange/30 text-brand-orange mb-6 text-sm font-medium">
+                <i class="ph ph-music-notes"></i> Carnes a la Parrilla & Música en Vivo
+            </div>
+            <h1 class="font-display text-5xl md:text-7xl text-white mb-6 tracking-wide drop-shadow-lg">
+                EL MEJOR SABOR DE <br /> <span class="text-gradient">NUESTRA PARRILLA</span>
+            </h1>
+            <p class="text-lg md:text-xl text-stone-400 mb-10 max-w-2xl mx-auto">
+                Disfruta de los mejores cortes, parrilladas familiares y bebidas refrescantes. Haz tu pedido aquí y recíbelo donde estés.
+            </p>
+            <a href="#menu" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand-red to-brand-orange hover:from-brand-orange hover:to-brand-red text-white font-semibold px-8 py-4 rounded-full transition-all transform hover:scale-105 shadow-lg shadow-brand-orange/20">
+                <i class="ph ph-fork-knife text-xl"></i> Ver nuestro Menú
+            </a>
+        </div>
+    </header>
+
+    <!-- Menu Section -->
+    <main id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-12">
+            <h2 class="font-display text-4xl text-white mb-2">Nuestro Menú</h2>
+            <div class="w-24 h-1 bg-brand-orange mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Categories Filter -->
+        <div class="flex overflow-x-auto hide-scroll gap-3 mb-10 pb-4 justify-start md:justify-center border-b border-brand-gray">
+            <button onclick="filterMenu('all')" class="category-btn active px-5 py-2 rounded-full bg-brand-orange text-white font-medium whitespace-nowrap transition-colors">Todos</button>
+            <button onclick="filterMenu('parrilladas')" class="category-btn px-5 py-2 rounded-full bg-brand-gray text-stone-300 hover:text-white whitespace-nowrap transition-colors">Parrilladas</button>
+            <button onclick="filterMenu('cortes')" class="category-btn px-5 py-2 rounded-full bg-brand-gray text-stone-300 hover:text-white whitespace-nowrap transition-colors">Cortes</button>
+            <button onclick="filterMenu('asados')" class="category-btn px-5 py-2 rounded-full bg-brand-gray text-stone-300 hover:text-white whitespace-nowrap transition-colors">Asados</button>
+            <button onclick="filterMenu('entradas')" class="category-btn px-5 py-2 rounded-full bg-brand-gray text-stone-300 hover:text-white whitespace-nowrap transition-colors">Entradas & Guarniciones</button>
+            <button onclick="filterMenu('bebidas')" class="category-btn px-5 py-2 rounded-full bg-brand-gray text-stone-300 hover:text-white whitespace-nowrap transition-colors">Bebidas</button>
+            <button onclick="filterMenu('cervezas_vinos')" class="category-btn px-5 py-2 rounded-full bg-brand-gray text-stone-300 hover:text-white whitespace-nowrap transition-colors">Licores</button>
+            <button onclick="filterMenu('sabados')" class="category-btn px-5 py-2 rounded-full bg-brand-gray text-stone-300 hover:text-white whitespace-nowrap transition-colors">Fines de Semana</button>
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menu-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Items injected via JS -->
+        </div>
+    </main>
+
+    <!-- Footer & Contact -->
+    <footer id="contacto" class="bg-brand-dark border-t border-brand-gray pt-16 pb-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12 text-center md:text-left">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center justify-center md:justify-start gap-2 mb-4">
+                        <i class="ph-fill ph-fire text-brand-orange text-3xl"></i>
+                        <span class="font-display text-2xl text-white tracking-widest">LA CASA DE LOS ASADOS</span>
+                    </div>
+                    <p class="text-stone-400 mb-6">Carnes a la parrilla y música en vivo. El mejor ambiente para compartir en familia y con amigos.</p>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h3 class="font-semibold text-white text-lg mb-4">Reservaciones y Pedidos</h3>
+                    <ul class="space-y-3 text-stone-400">
+                        <li class="flex items-center justify-center md:justify-start gap-3">
+                            <i class="ph-fill ph-whatsapp-logo text-green-500 text-xl"></i>
+                            <!-- Número actualizado aquí en el pie de página -->
+                            <a href="https://wa.me/593982862022" target="_blank" class="hover:text-white transition-colors">098 286 2022</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Delivery -->
+                <div>
+                    <h3 class="font-semibold text-white text-lg mb-4">Servicio a Domicilio</h3>
+                    <p class="text-stone-400 mb-4">Llegamos hasta la puerta de tu casa. Haz tu pedido a través de nuestro carrito o envíanos un mensaje directo.</p>
+                    <div class="flex items-center justify-center md:justify-start gap-2 text-brand-orange">
+                        <i class="ph-fill ph-moped text-3xl"></i>
+                        <span class="font-medium">Delivery Disponible</span>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-stone-800 pt-8 text-center text-sm text-stone-500">
+                &copy; <span id="year"></span> La Casa de los Asados. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar/Modal -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity opacity-0"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-brand-dark shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col border-l border-brand-gray">
+        <!-- Cart Header -->
+        <div class="p-6 border-b border-brand-gray flex justify-between items-center bg-brand-darker">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                <i class="ph ph-shopping-bag text-brand-orange text-2xl"></i> Tu Pedido
+            </h2>
+            <button onclick="toggleCart()" class="text-stone-400 hover:text-white p-2 bg-brand-gray rounded-full transition-colors flex items-center gap-1 pr-4">
+                <i class="ph ph-x text-xl"></i> <span class="text-sm font-medium">Cerrar</span>
+            </button>
+        </div>
+        
+        <!-- Cart Items -->
+        <div class="flex-1 overflow-y-auto p-6 relative">
+            <div id="empty-cart-msg" class="text-center text-stone-500 flex flex-col items-center justify-center h-full">
+                <i class="ph ph-shopping-cart-simple text-6xl text-stone-700 mb-4 block"></i>
+                Tu carrito está vacío.<br>¡Agrega algo delicioso!
+            </div>
+            <div id="cart-items" class="space-y-4">
+                <!-- Items injected via JS -->
+            </div>
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-6 bg-brand-darker border-t border-brand-gray">
+            <div class="flex justify-between items-center mb-6 text-lg font-bold text-white">
+                <span>Total:</span>
+                <span id="cart-total" class="text-brand-orange text-2xl">$0.00</span>
+            </div>
+            <button onclick="sendWhatsAppOrder()" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-4 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg shadow-green-900/50">
+                <i class="ph-fill ph-whatsapp-logo text-2xl"></i> Pedir por WhatsApp
+            </button>
+            <p class="text-xs text-stone-500 text-center mt-3">Serás redirigido a WhatsApp para confirmar.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Menu Data representing ALL items from the image
+        const menuData = [
+            // PARRILLADAS
+            { id: 'p1', name: 'Parrillada Personal', price: 8.00, category: 'parrilladas', desc: 'Chuleta de cerdo, chorizo paisa, chorizo español, choclo, papas, ensalada, salsas.', imgType: 'grill' },
+            { id: 'p2', name: 'Parrillada Especial', price: 10.00, category: 'parrilladas', desc: 'Chuleta de cerdo, filete de pollo, chorizo paisa, chorizo español, choclo, papa cocinada, ensalada, salsas.', imgType: 'grill' },
+            { id: 'p3', name: 'Parrillada Completa', price: 15.00, category: 'parrilladas', desc: 'Chuleta de cerdo, filete de pollo, filete de ternera, chorizo paisa, chorizo español, morcilla negra, choclo, papas, ensalada, salsas.', imgType: 'grill' },
+            { id: 'p4', name: 'Parrillada Familiar', price: 25.00, category: 'parrilladas', desc: '2 Chuletas, 2 filetes de pollo, 2 filetes de ternera, 2 chorizos paisa, 2 españoles, 2 morcillas, 2 choclos, papas, ensalada, salsas.', imgType: 'grill' },
+            
+            // CORTES
+            { id: 'c1', name: 'Picana', price: 12.00, category: 'cortes', desc: 'Incluye: Papa campestre o papa frita, ensalada, salsas.', imgType: 'steak' },
+            { id: 'c2', name: 'T-Bone', price: 12.00, category: 'cortes', desc: 'Incluye: Papa campestre o papa frita, ensalada, salsas.', imgType: 'steak' },
+            { id: 'c3', name: 'Ribeye', price: 12.00, category: 'cortes', desc: 'Incluye: Papa campestre o papa frita, ensalada, salsas.', imgType: 'steak' },
+            { id: 'c4', name: 'Tomahawk', price: 18.00, category: 'cortes', desc: 'Incluye: Papa campestre o papa frita, ensalada, salsas.', imgType: 'steak' },
+            { id: 'c5', name: 'Matambre de Cerdo', price: 12.00, category: 'cortes', desc: 'Incluye: Papa campestre o papa frita, ensalada, salsas.', imgType: 'pork' },
+            { id: 'c6', name: 'Bife de Chorizo', price: 12.00, category: 'cortes', desc: 'Incluye: Papa campestre o papa frita, ensalada, salsas.', imgType: 'steak' },
+
+            // ASADOS
+            { id: 'a1', name: 'Asado con Chuleta de Cerdo', price: 6.00, category: 'asados', desc: 'Incluye: Papa campestre o frita, ensalada, salsas.', imgType: 'pork' },
+            { id: 'a2', name: 'Asado con Filete de Pollo', price: 6.00, category: 'asados', desc: 'Incluye: Papa campestre o frita, ensalada, salsas.', imgType: 'chicken' },
+            { id: 'a3', name: 'Asado con Costillas de Cerdo', price: 6.00, category: 'asados', desc: 'Incluye: Papa campestre o frita, ensalada, salsas.', imgType: 'ribs' },
+            { id: 'a4', name: 'Asado con Filete de Ternera', price: 6.00, category: 'asados', desc: 'Incluye: Papa campestre o frita, ensalada, salsas.', imgType: 'steak' },
+            { id: 'a5', name: 'Asado Mixto', price: 8.00, category: 'asados', desc: 'Porciones de chuleta, pollo y ternera. Incluye: papas, ensalada, salsas.', imgType: 'grill' },
+
+            // ENTRADAS Y PORCIONES
+            { id: 'e1', name: 'Picada de Embutidos', price: 8.00, category: 'entradas', desc: 'Selección de nuestros mejores embutidos a la parrilla.', imgType: 'sausage' },
+            { id: 'e2', name: 'Pan de Ajo', price: 2.00, category: 'entradas', desc: 'Crujiente pan baguette con mantequilla de ajo y hierbas.', imgType: 'bread' },
+            { id: 'po1', name: 'Ensalada', price: 1.50, category: 'entradas', desc: 'Porción extra de ensalada fresca.', imgType: 'salad' },
+            { id: 'po2', name: 'Papa Frita', price: 2.00, category: 'entradas', desc: 'Porción extra de papas fritas.', imgType: 'fries' },
+            { id: 'po3', name: 'Choclo', price: 1.50, category: 'entradas', desc: 'Porción extra de choclo tierno.', imgType: 'corn' },
+            { id: 'po4', name: 'Porción de Papa Campestre', price: 2.00, category: 'entradas', desc: 'Papas rústicas condimentadas.', imgType: 'fries' },
+
+            // SABADOS Y DOMINGOS (Sopas)
+            { id: 's1', name: 'Caldo de Gallina', price: 5.00, category: 'sabados', desc: 'Tradicional caldo de gallina criolla. (Precio referencial)', imgType: 'soup' },
+            { id: 's2', name: 'Caldo de Pata', price: 5.00, category: 'sabados', desc: 'Plato tradicional ecuatoriano. (Precio referencial)', imgType: 'soup' },
+            { id: 's3', name: 'Yahuarlocro', price: 5.00, category: 'sabados', desc: 'Exquisita sopa tradicional. (Precio referencial)', imgType: 'soup' },
+
+            // BEBIDAS (Calientes, Jugos)
+            { id: 'b1', name: 'Café', price: 1.00, category: 'bebidas', desc: 'Café caliente recién pasado.', imgType: 'coffee' },
+            { id: 'b2', name: 'Aguas Aromáticas', price: 1.00, category: 'bebidas', desc: 'Infusión de hierbas naturales.', imgType: 'tea' },
+            { id: 'b3', name: 'Té de la Casa', price: 1.50, category: 'bebidas', desc: 'Té especial de la casa (Vaso).', imgType: 'tea' },
+            { id: 'b4', name: 'Jarra de Té de la Casa', price: 6.00, category: 'bebidas', desc: 'Té especial de la casa (Jarra).', imgType: 'juice_pitcher' },
+            { id: 'b5', name: 'Limonada', price: 1.50, category: 'bebidas', desc: 'Limonada fresca (Vaso).', imgType: 'juice' },
+            { id: 'b6', name: 'Jarra de Limonada', price: 6.00, category: 'bebidas', desc: 'Limonada fresca (Jarra).', imgType: 'juice_pitcher' },
+            { id: 'b7', name: 'Fresa / Limón', price: 1.50, category: 'bebidas', desc: 'Refrescante mezcla de fresa y limón (Vaso).', imgType: 'juice' },
+            { id: 'b8', name: 'Jarra de Fresa Limón', price: 6.00, category: 'bebidas', desc: 'Mezcla de fresa y limón (Jarra).', imgType: 'juice_pitcher' },
+            { id: 'b9', name: 'Jugo de Naranja', price: 2.00, category: 'bebidas', desc: 'Zumo de naranja natural (Vaso).', imgType: 'juice' },
+            { id: 'b10', name: 'Jarra de Jugo de Naranja', price: 8.00, category: 'bebidas', desc: 'Zumo natural (Jarra).', imgType: 'juice_pitcher' },
+            { id: 'b11', name: 'Jugos Varios (Vaso)', price: 1.75, category: 'bebidas', desc: 'Tomate, Mora, Piña, Guanábana, Tamarindo o Frutilla. (Especifique sabor al pedir).', imgType: 'juice' },
+            { id: 'b12', name: 'Jarra de Jugos Varios', price: 7.00, category: 'bebidas', desc: 'Mora, Tomate, Piña, Guanábana, Tamarindo o Frutilla. (Especifique sabor).', imgType: 'juice_pitcher' },
+
+            // BATIDOS
+            { id: 'ba1', name: 'Batido de Tomate', price: 2.00, category: 'bebidas', desc: 'Batido en leche.', imgType: 'shake' },
+            { id: 'ba2', name: 'Batido de Mora', price: 2.00, category: 'bebidas', desc: 'Batido en leche.', imgType: 'shake' },
+            { id: 'ba3', name: 'Batido de Guanábana', price: 2.00, category: 'bebidas', desc: 'Batido en leche.', imgType: 'shake' },
+
+            // GASEOSAS
+            { id: 'g1', name: 'Coca Cola', price: 1.00, category: 'bebidas', desc: 'Bebida gaseosa.', imgType: 'soda' },
+            { id: 'g2', name: 'Fanta', price: 1.00, category: 'bebidas', desc: 'Bebida gaseosa.', imgType: 'soda' },
+            { id: 'g3', name: 'Sprite', price: 1.00, category: 'bebidas', desc: 'Bebida gaseosa.', imgType: 'soda' },
+            { id: 'g4', name: 'Guitig', price: 2.00, category: 'bebidas', desc: 'Agua mineral.', imgType: 'water' },
+            { id: 'g5', name: 'Agua Mineral Sin Gas', price: 1.00, category: 'bebidas', desc: 'Botella de agua natural.', imgType: 'water' },
+            { id: 'g6', name: 'Fuzze Tea', price: 1.00, category: 'bebidas', desc: 'Té helado.', imgType: 'soda' },
+            { id: 'g7', name: 'Agua Imperial Con Gas', price: 1.00, category: 'bebidas', desc: 'Agua gasificada.', imgType: 'water' },
+
+            // POSTRES
+            { id: 'po5', name: 'Cheesecake de Maracuyá', price: 2.50, category: 'entradas', desc: 'Delicioso postre dulce y cítrico.', imgType: 'dessert' },
+            { id: 'po6', name: 'Cheesecake de Oreo', price: 2.50, category: 'entradas', desc: 'Postre frío con galleta Oreo.', imgType: 'dessert' },
+            { id: 'po7', name: 'Tiramisú', price: 4.00, category: 'entradas', desc: 'Postre italiano con sabor a café.', imgType: 'dessert' },
+
+            // VINOS Y CERVEZAS
+            { id: 'v1', name: 'Vino Tinto Semi-Seco (Casa)', price: 10.00, category: 'cervezas_vinos', desc: 'Botella.', imgType: 'wine' },
+            { id: 'v2', name: 'Vino Blanco de la Casa', price: 10.00, category: 'cervezas_vinos', desc: 'Botella.', imgType: 'wine' },
+            { id: 'v3', name: 'Champagne Grand Duval', price: 10.00, category: 'cervezas_vinos', desc: 'Botella para celebrar.', imgType: 'wine' },
+            { id: 'v4', name: 'Copa de Vino de la Casa', price: 3.50, category: 'cervezas_vinos', desc: 'Copa individual.', imgType: 'wine' },
+            { id: 'v5', name: 'Copa de Sangría', price: 5.00, category: 'cervezas_vinos', desc: 'Copa refrescante.', imgType: 'wine' },
+            { id: 'v6', name: 'Jarra de Sangría', price: 16.00, category: 'cervezas_vinos', desc: 'Para compartir.', imgType: 'wine_pitcher' },
+            
+            { id: 'ce1', name: 'Cerveza Corona', price: 3.00, category: 'cervezas_vinos', desc: 'Botella.', imgType: 'beer' },
+            { id: 'ce2', name: 'Cerveza Heineken', price: 3.00, category: 'cervezas_vinos', desc: 'Botella.', imgType: 'beer' },
+            { id: 'ce3', name: 'Cerveza Modelo', price: 3.00, category: 'cervezas_vinos', desc: 'Botella.', imgType: 'beer' },
+            { id: 'ce4', name: 'Cerveza Stella', price: 3.00, category: 'cervezas_vinos', desc: 'Botella.', imgType: 'beer' },
+            { id: 'ce5', name: 'Cerveza Club', price: 2.50, category: 'cervezas_vinos', desc: 'Cerveza Nacional.', imgType: 'beer' },
+        ];
+
+        // Mapping image types to generic high-quality placeholders
+        const imageLibrary = {
+            'grill': 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=400',
+            'steak': 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&q=80&w=400',
+            'pork': 'https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&q=80&w=400',
+            'chicken': 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80&w=400',
+            'ribs': 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=400',
+            'sausage': 'https://images.unsplash.com/photo-1603569283847-aa295f0d016a?auto=format&fit=crop&q=80&w=400',
+            'bread': 'https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&q=80&w=400',
+            'salad': 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=400',
+            'fries': 'https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&q=80&w=400',
+            'corn': 'https://images.unsplash.com/photo-1599813292418-5a41a4a169b1?auto=format&fit=crop&q=80&w=400',
+            'soup': 'https://images.unsplash.com/photo-1548943487-a2e4f43b4851?auto=format&fit=crop&q=80&w=400',
+            'coffee': 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80&w=400',
+            'tea': 'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&q=80&w=400',
+            'juice': 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&q=80&w=400',
+            'juice_pitcher': 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=400',
+            'shake': 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400',
+            'soda': 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&q=80&w=400',
+            'water': 'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&q=80&w=400',
+            'dessert': 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&q=80&w=400',
+            'wine': 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&q=80&w=400',
+            'wine_pitcher': 'https://images.unsplash.com/photo-1551529834-525807d6b4f3?auto=format&fit=crop&q=80&w=400',
+            'beer': 'https://images.unsplash.com/photo-1614316942973-206ec6df0608?auto=format&fit=crop&q=80&w=400'
+        };
+
+        // State
+        let cart = [];
+        
+        // AQUÍ ESTÁ EL NÚMERO ACTUALIZADO
+        const waNumber = "593982862022"; 
+
+        // Initialize Menu
+        function initMenu() {
+            filterMenu('all');
+            updateCartUI();
+        }
+
+        // Render Menu Cards
+        function renderMenuItems(items) {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+            
+            items.forEach(item => {
+                const imgUrl = imageLibrary[item.imgType] || imageLibrary['grill'];
+                const card = document.createElement('div');
+                card.className = 'bg-brand-gray border border-stone-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-brand-orange/10 hover:border-brand-orange/50 transition-all duration-300 group flex flex-col h-full';
+                card.innerHTML = `
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${imgUrl}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-gray to-transparent"></div>
+                        <div class="absolute bottom-3 right-3 bg-brand-darker/80 backdrop-blur-sm px-3 py-1 rounded-lg font-bold text-brand-orange border border-brand-orange/30">
+                            $${item.price.toFixed(2)}
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-white mb-2 leading-tight">${item.name}</h3>
+                        <p class="text-sm text-stone-400 mb-6 flex-1">${item.desc}</p>
+                        <button onclick="addToCart(event, '${item.id}')" class="w-full bg-stone-800 hover:bg-brand-orange text-white font-medium py-3 rounded-xl transition-colors flex items-center justify-center gap-2 group-hover:bg-brand-orange">
+                            <i class="ph ph-plus-circle text-lg"></i> Agregar al Pedido
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Filter Menu functionality
+        function filterMenu(category) {
+            // Update active button styling
+            const buttons = document.querySelectorAll('.category-btn');
+            buttons.forEach(btn => {
+                if (btn.innerText.toLowerCase().includes(category) || 
+                   (category === 'all' && btn.innerText === 'Todos') ||
+                   (category === 'entradas' && btn.innerText.includes('Entradas')) ||
+                   (category === 'cervezas_vinos' && btn.innerText.includes('Licores')) ||
+                   (category === 'sabados' && btn.innerText.includes('Fines'))) {
+                    btn.classList.remove('bg-brand-gray', 'text-stone-300');
+                    btn.classList.add('bg-brand-orange', 'text-white');
+                } else {
+                    btn.classList.add('bg-brand-gray', 'text-stone-300');
+                    btn.classList.remove('bg-brand-orange', 'text-white');
+                }
+            });
+
+            // Filter items
+            let filtered = menuData;
+            if (category !== 'all') {
+                filtered = menuData.filter(item => item.category === category);
+            }
+            renderMenuItems(filtered);
+        }
+
+        // Cart Functions
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            
+            if (sidebar.classList.contains('translate-x-full')) {
+                // Open
+                sidebar.classList.remove('translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            } else {
+                // Close
+                sidebar.classList.remove('translate-x-0');
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function addToCart(event, id) {
+            const item = menuData.find(i => i.id === id);
+            if (!item) return;
+
+            const existing = cart.find(i => i.id === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            
+            // Visual feedback
+            const btn = event.currentTarget || event.target;
+            const ogText = btn.innerHTML;
+            btn.innerHTML = `<i class="ph-fill ph-check-circle"></i> ¡Agregado!`;
+            btn.classList.add('bg-green-600');
+            btn.classList.remove('bg-stone-800', 'hover:bg-brand-orange');
+            
+            setTimeout(() => {
+                btn.innerHTML = ogText;
+                btn.classList.remove('bg-green-600');
+                btn.classList.add('bg-stone-800', 'hover:bg-brand-orange');
+            }, 1000);
+
+            updateCartUI();
+        }
+
+        function updateQuantity(id, change) {
+            const index = cart.findIndex(i => i.id === id);
+            if (index !== -1) {
+                cart[index].quantity += change;
+                if (cart[index].quantity <= 0) {
+                    cart.splice(index, 1);
+                }
+                updateCartUI();
+            }
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const countBadge = document.getElementById('cart-count');
+            const totalEl = document.getElementById('cart-total');
+
+            container.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                countBadge.innerText = '0';
+                totalEl.innerText = '$0.00';
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            let total = 0;
+            let count = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                count += item.quantity;
+
+                const el = document.createElement('div');
+                el.className = 'bg-stone-800 rounded-xl p-4 border border-stone-700 flex flex-col gap-3';
+                el.innerHTML = `
+                    <div class="flex justify-between items-start gap-2">
+                        <h4 class="font-bold text-white leading-tight">${item.name}</h4>
+                        <span class="text-brand-orange font-semibold whitespace-nowrap">$${itemTotal.toFixed(2)}</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-stone-400">Precio uni: $${item.price.toFixed(2)}</span>
+                        <div class="flex items-center gap-3 bg-brand-darker rounded-lg p-1 border border-stone-700">
+                            <button onclick="updateQuantity('${item.id}', -1)" class="w-8 h-8 flex items-center justify-center text-stone-300 hover:text-white hover:bg-stone-700 rounded-md transition-colors">
+                                <i class="ph ph-minus"></i>
+                            </button>
+                            <span class="font-bold w-4 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.id}', 1)" class="w-8 h-8 flex items-center justify-center text-stone-300 hover:text-white hover:bg-stone-700 rounded-md transition-colors">
+                                <i class="ph ph-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+
+            countBadge.innerText = count;
+            totalEl.innerText = `$${total.toFixed(2)}`;
+        }
+
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) {
+                alert("Tu carrito está vacío. ¡Agrega algunos platillos primero!");
+                return;
+            }
+
+            let text = "🔥 *Hola, quisiera hacer el siguiente pedido en La Casa de los Asados:* 🔥\n\n";
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                text += `▪️ ${item.quantity}x ${item.name} - $${itemTotal.toFixed(2)}\n`;
+                total += itemTotal;
+            });
+
+            text += `\n*Total a pagar: $${total.toFixed(2)}*\n\n`;
+            text += "¿Podrían confirmar mi pedido, por favor?";
+
+            const encodedText = encodeURIComponent(text);
+            const url = `https://wa.me/${waNumber}?text=${encodedText}`;
+            
+            window.open(url, '_blank');
+        }
+
+        // Initialize on load
+        window.onload = initMenu;
+    </script>
+</body>
+</html>
